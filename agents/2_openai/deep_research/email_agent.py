@@ -1,10 +1,26 @@
-from agents import Agent, function_tool, ModelSettings
+from agents import Agent, function_tool, ModelSettings,OpenAIChatCompletionsModel,set_tracing_disabled
 from messenger import send_email, push
 import os
 from dotenv import load_dotenv
+from openai import AsyncOpenAI
+
 load_dotenv(override=True)
 
-MODEL_NAME = os.getenv("DEFAULT_MODEL_NAME", "gpt-5.4-mini")
+set_tracing_disabled(True)
+
+# 1. Point the OpenAI client to your local Ollama instance
+ollama_client = AsyncOpenAI(
+    base_url="http://localhost:11434/v1",
+    api_key="ollama",  # Required by the SDK, though Ollama ignores the value
+)
+
+# 2. Wrap the Ollama model using OpenAIChatCompletionsModel
+MODEL_NAME = OpenAIChatCompletionsModel(
+    model="llama3.2",  # Replace with any model you have pulled in Ollama
+    openai_client=ollama_client,
+)
+
+# MODEL_NAME = os.getenv("DEFAULT_MODEL_NAME", "gpt-5.4-mini")
 USE_EMAIL = os.getenv("USE_EMAIL", "true").lower() == "true"
 
 settings = ModelSettings(tool_choice="required")

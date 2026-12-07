@@ -1,10 +1,25 @@
 from pydantic import BaseModel, Field
-from agents import Agent
+from agents import Agent,OpenAIChatCompletionsModel,set_tracing_disabled
 from dotenv import load_dotenv
+from openai import AsyncOpenAI
 import os
-
 load_dotenv(override=True)
-MODEL_NAME = os.getenv("DEFAULT_MODEL_NAME", "gpt-5.4-mini")
+
+set_tracing_disabled(True)
+
+# 1. Point the OpenAI client to your local Ollama instance
+ollama_client = AsyncOpenAI(
+    base_url="http://localhost:11434/v1",
+    api_key="ollama",  # Required by the SDK, though Ollama ignores the value
+)
+
+# 2. Wrap the Ollama model using OpenAIChatCompletionsModel
+MODEL_NAME = OpenAIChatCompletionsModel(
+    model="llama3.2",  # Replace with any model you have pulled in Ollama
+    openai_client=ollama_client,
+)
+
+# MODEL_NAME = os.getenv("DEFAULT_MODEL_NAME", "gpt-5.4-mini")
 
 INSTRUCTIONS = """
 You are a senior researcher tasked with writing a cohesive report for a research query.
