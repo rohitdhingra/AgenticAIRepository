@@ -1,0 +1,11 @@
+coding_task:
+  description: >
+    Achieve this assignment: {assignment}
+    Use Write Sandbox File to save the program as solution.py, then use
+    Run Sandbox Python File with solution.py. Do not claim the program ran
+    or report a result unless Run Sandbox Python File returns it. If execution
+    fails, fix the program and run it again.
+  expected_output: >
+    A summary of what you did to achieve the assignment and the final result.
+  agent: coder
+  output_file: output/solution.md
